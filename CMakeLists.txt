@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.22)
 project(StickkyDose VERSION 0.1.0)
 set(CMAKE_CXX_STANDARD 17)
 
@@ -22,7 +22,6 @@ juce_add_plugin(StickkyDose
 )
 
 juce_generate_juce_header(StickkyDose)
-)
 
 juce_add_binary_data(StickkyDoseUI
   SOURCES
