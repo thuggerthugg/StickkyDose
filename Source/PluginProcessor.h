@@ -27,12 +27,12 @@ public:
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     juce::dsp::ProcessorChain<
-        juce::dsp::ProcessorWrapper<juce::dsp::IIR::Filter<float>>,
-        juce::dsp::Gain<float>,
-        juce::dsp::Compressor<float>,
-        juce::dsp::WaveShaper<float>,
-        juce::dsp::Gain<float>
-    > chain;
+    juce::dsp::IIR::Filter<float>,
+    juce::dsp::Gain<float>,
+    juce::dsp::Compressor<float>,
+    juce::dsp::WaveShaper<float>,
+    juce::dsp::Gain<float>
+> chain;
     double currentSampleRate { 44100.0 };
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StickkyDoseAudioProcessor)
 };
