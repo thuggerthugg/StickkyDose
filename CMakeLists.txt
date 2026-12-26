@@ -21,6 +21,9 @@ juce_add_plugin(StickkyDose
   PRODUCT_NAME "StickkyDose"
 )
 
+juce_generate_juce_header(StickkyDose)
+)
+
 juce_add_binary_data(StickkyDoseUI
   SOURCES
     ui/index.html
