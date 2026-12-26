@@ -6,9 +6,9 @@ class StickkyDoseAudioProcessorEditor : public juce::AudioProcessorEditor {
 public:
     explicit StickkyDoseAudioProcessorEditor(StickkyDoseAudioProcessor&);
     ~StickkyDoseAudioProcessorEditor() override = default;
+    void paint(juce::Graphics&) override;
     void resized() override;
 private:
     StickkyDoseAudioProcessor& audioProcessor;
-    juce::WebBrowserComponent browser;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StickkyDoseAudioProcessorEditor)
 };

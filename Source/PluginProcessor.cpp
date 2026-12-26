@@ -23,7 +23,7 @@ bool StickkyDoseAudioProcessor::isBusesLayoutSupported(const BusesLayout& layout
 void StickkyDoseAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock) {
     currentSampleRate = sampleRate;
     juce::dsp::ProcessSpec spec { sampleRate, (juce::uint32) samplesPerBlock, (juce::uint32) getTotalNumOutputChannels() };
-    *chain.get<0>().coefficients = *juce::dsp::IIR::Coefficients<float>::makeHighPass(sampleRate, 110.0f);
+    chain.get<0>().get<juce::dsp::IIR::Filter<float>>().coefficients = juce::dsp::IIR::Coefficients<float>::makeHighPass(sampleRate, 110.0f);
     chain.get<3>().functionToUse = [](float x) { return std::tanh(x); };
     chain.prepare(spec);
 }
@@ -36,7 +36,7 @@ void StickkyDoseAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, j
     const float drive = apvts.getRawParameterValue("drive")->load();
     const float mix = apvts.getRawParameterValue("mix")->load();
 
-   *chain.get<0>().coefficients = *juce::dsp::IIR::Coefficients<float>::makeHighPass(currentSampleRate, lowCut);
+    chain.get<0>().get<juce::dsp::IIR::Filter<float>>().coefficients = juce::dsp::IIR::Coefficients<float>::makeHighPass(currentSampleRate, lowCut);
     chain.get<1>().setGainLinear(1.0f + drive * 3.0f);
     chain.get<2>().setThreshold(-14.0f - (1.0f - dose) * 16.0f);
     chain.get<2>().setRatio(2.0f + dose * 6.0f);
@@ -68,3 +68,4 @@ void StickkyDoseAudioProcessor::setStateInformation(const void* data, int sizeIn
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new StickkyDoseAudioProcessor(); }
+
